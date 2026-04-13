@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blogs | The Yathartha Kaushik Blogs</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { poppins: ['Poppins','sans-serif'] } } } }
+  </script>
+  <style>
+    *{box-sizing:border-box;}
+    body{margin:0;font-family:'Poppins',sans-serif;background:#000;display:flex;flex-direction:column;min-height:100vh;}
+    html{scroll-behavior:smooth;}
+
+    /* NAVBAR */
+    .navbar{background:#000;height:72px;position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;padding:0 24px;border-bottom:1px solid rgba(185,150,113,0.12);}
+    .desktop-nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:24px;align-items:center;}
+    .nav-link{position:relative;padding-bottom:4px;color:#B99671;font-size:14px;text-decoration:none;transition:color .3s;white-space:nowrap;}
+    .nav-link:hover{color:#6B1F2B;}
+    .nav-link::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;background:#6B1F2B;transform:scaleX(0);transform-origin:right;transition:transform .3s;}
+    .nav-link:hover::after{transform:scaleX(1);transform-origin:left;}
+
+    /* SEARCH BUTTON */
+    .search-trigger-btn{display:inline-flex;align-items:center;gap:8px;background:#000;border:1px solid #2e2e2e;color:#9c9c9c;font-size:13px;font-family:'Poppins',sans-serif;padding:0 12px;height:32px;border-radius:8px;cursor:pointer;transition:border-color .2s,color .2s;white-space:nowrap;}
+    .search-trigger-btn:hover{border-color:#B99671;color:#B99671;}
+    .search-trigger-btn kbd{pointer-events:none;display:inline-flex;align-items:center;border:1px solid #2e2e2e;background:#181818;border-radius:4px;padding:0 5px;font-family:monospace;font-size:10px;color:#9c9c9c;height:18px;}
+
+    /* SEARCH OVERLAY */
+    .search-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;align-items:flex-start;justify-content:center;padding-top:120px;}
+    .search-overlay.active{display:flex;}
+    .search-modal{background:#111;border:1px solid #2e2e2e;border-radius:12px;width:100%;max-width:540px;overflow:hidden;}
+    .search-modal-inner{display:flex;align-items:center;padding:0 16px;border-bottom:1px solid #2e2e2e;height:52px;}
+    .search-modal-inner i{color:#B99671;font-size:16px;margin-right:12px;}
+    .search-modal-input{flex:1;background:transparent;border:none;outline:none;color:#fff;font-size:15px;font-family:'Poppins',sans-serif;}
+    .search-modal-input::placeholder{color:#555;}
+    .search-modal-close{background:none;border:1px solid #2e2e2e;color:#9c9c9c;border-radius:4px;font-size:11px;padding:2px 7px;cursor:pointer;font-family:'Poppins',sans-serif;}
+    .search-modal-close:hover{color:#B99671;border-color:#B99671;}
+    .search-results-hint{padding:12px 16px;font-size:12px;color:#555;}
+
+    /* HAMBURGER */
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;position:relative;z-index:1;}
+    .hamburger span{width:22px;height:2px;background:#B99671;border-radius:2px;display:block;}
+
+    /* MOBILE OVERLAY */
+    .mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.45);opacity:0;pointer-events:none;transition:opacity .3s;z-index:98;}
+    .mobile-overlay.show{opacity:1;pointer-events:auto;}
+
+    /* MOBILE MENU */
+    .mobile-menu{position:fixed;top:72px;right:-260px;width:260px;height:calc(100vh - 72px);background:#000;padding:20px;transition:right .3s;z-index:99;border-left:1px solid rgba(185,150,113,0.15);}
+    .mobile-menu.open{right:0;}
+    .mobile-menu a{display:block;padding:12px 0;font-size:.95rem;color:#B99671;border-bottom:1px solid rgba(185,150,113,0.2);text-decoration:none;}
+    .mobile-menu a:hover{color:#6B1F2B;}
+
+    /* MOBILE SEARCH */
+    .mobile-search-bar{display:none;position:fixed;top:72px;left:0;right:0;z-index:49;background:#000;border-bottom:1px solid rgba(185,150,113,0.15);padding:10px 16px;}
+    .mobile-search-wrap{position:relative;}
+    .mobile-search-wrap i{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:#B99671;font-size:13px;pointer-events:none;}
+    .mobile-search-input{width:100%;height:36px;background:#0a0a0a;border:1px solid #2e2e2e;border-radius:8px;padding:0 12px 0 34px;color:#fff;font-size:13px;font-family:'Poppins',sans-serif;outline:none;}
+    .mobile-search-input::placeholder{color:#555;}
+    .mobile-search-input:focus{border-color:#B99671;}
+
+    /* BLOG GRID */
+    .page-content{flex:1;}
+    .container{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:112px 20px 40px;max-width:1200px;margin:auto;}
+
+    /* CARDS */
+    .card-wrapper{width:280px;}
+    .glass-card{background:rgba(255,255,255,0.07);backdrop-filter:blur(15px) saturate(160%);border-radius:12px;box-shadow:0 2px 10px rgba(255,255,255,0.07);transition:transform .3s,box-shadow .3s;border:1px solid rgba(255,255,255,0.12);overflow:hidden;width:100%;height:300px;display:flex;flex-direction:column;}
+    .glass-card:hover{transform:scale(1.02);box-shadow:0 8px 20px rgba(255,255,255,0.15);}
+    .glass-card img{width:100%;height:140px;object-fit:cover;}
+    .glass-card-content{padding:12px;flex:1;display:flex;flex-direction:column;justify-content:space-between;text-align:center;}
+    .glass-card h2{font-size:14px;font-weight:700;text-transform:uppercase;margin:5px 0;color:#fff;}
+    .glass-card p{font-size:13px;color:#ccc;}
+    .read-more{color:#7eb3ff;font-weight:700;font-size:13px;transition:transform .3s;text-decoration:none;display:inline-block;}
+    .read-more:hover{transform:translateX(5px);}
+
+    /* LOADING / EMPTY / ERROR STATES */
+    .state-msg{width:100%;text-align:center;padding:80px 20px;color:#555;font-size:14px;}
+    .state-msg i{font-size:36px;display:block;margin-bottom:16px;color:#333;}
+    .no-results{width:100%;text-align:center;color:#555;padding:60px 0;font-size:14px;display:none;}
+
+    /* SKELETON */
+    .skeleton-card{width:280px;}
+    .skeleton-box{background:rgba(255,255,255,0.05);border-radius:12px;overflow:hidden;height:300px;border:1px solid rgba(255,255,255,0.07);}
+    .sk-img{height:140px;background:rgba(255,255,255,0.08);animation:pulse 1.5s ease-in-out infinite;}
+    .sk-line{margin:14px 12px 8px;height:12px;border-radius:4px;background:rgba(255,255,255,0.06);animation:pulse 1.5s ease-in-out infinite;}
+    .sk-line.short{width:65%;margin:0 auto 0;}
+    @keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+    /* FOOTER */
+    .footer{width:100%;border-top:1px solid rgba(185,150,113,0.2);padding:35px 6%;margin-top:80px;}
+    .footer-container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;}
+    .footer-logo img{width:100px;opacity:.95;}
+    .footer-social{display:flex;justify-content:center;gap:32px;}
+    .footer-social a{color:#B99671;font-size:20px;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .3s;}
+    .footer-social a:hover{transform:translateY(-5px);}
+    .footer-social .fa-instagram:hover{color:#E4405F;}
+    .footer-social .fa-twitter:hover{color:#1c96e8;}
+    .footer-social .fa-linkedin-in:hover{color:#0c45ac;}
+    .footer-mail{display:flex;justify-content:flex-end;}
+    .footer-mail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#b4b4b4;font-size:14px;transition:color .3s;}
+    .footer-mail a i{color:#B99671;font-size:18px;}
+    .footer-mail a:hover{color:#B99671;}
+
+    /* RESPONSIVE */
+    @media(max-width:900px){
+      .desktop-nav,.search-trigger-btn{display:none!important;}
+      .hamburger{display:flex;}
+      .mobile-search-bar{display:block;}
+      .container{padding-top:138px;}
+    }
+    @media(max-width:768px){
+      .container{flex-direction:column;align-items:center;padding:138px 20px 20px;}
+      .card-wrapper{width:95%;max-width:360px;margin:0 auto;}
+      .glass-card{height:280px;max-width:100%;}
+      .glass-card img{height:120px;}
+      .glass-card-content{padding:10px;}
+      .glass-card h2{font-size:13px;}
+      .glass-card p{font-size:12px;}
+      .read-more{font-size:12px;}
+      .skeleton-card{width:95%;max-width:360px;}
+      .footer-container{grid-template-columns:1fr;gap:25px;text-align:center;}
+      .footer-mail{justify-content:center;}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <a href="index.html">
+    <img src="public/nav_logo.png" class="w-20" alt="Logo">
+  </a>
+  <nav class="desktop-nav">
+    <a href="index.html"     class="nav-link">Home</a>
+    <a href="about.html"     class="nav-link">About</a>
+    <a href="posts.html"     class="nav-link">Blogs</a>
+    <a href="#footer"        class="nav-link">Contact</a>
+    <a href="subscribe.html" class="nav-link">Subscribe</a>
+  </nav>
+  <div style="display:flex;align-items:center;gap:16px;">
+    <button class="search-trigger-btn" id="searchTrigger">
+      <i class="fas fa-search" style="font-size:12px;"></i>
+      <span class="hidden lg:inline-flex">Search blogs...</span>
+      <span class="inline-flex lg:hidden">Search...</span>
+      <kbd><span>⌘</span>K</kbd>
+    </button>
+    <button class="hamburger md:hidden" id="hamburger"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- DESKTOP SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-modal">
+    <div class="search-modal-inner">
+      <i class="fas fa-search"></i>
+      <input class="search-modal-input" id="desktopSearchInput" type="text" placeholder="Search blogs by keyword...">
+      <button class="search-modal-close" id="searchClose">ESC</button>
+    </div>
+    <div class="search-results-hint" id="searchHint">Type to filter blog posts</div>
+  </div>
+</div>
+
+<!-- MOBILE SEARCH -->
+<div class="mobile-search-bar">
+  <div class="mobile-search-wrap">
+    <i class="fas fa-search"></i>
+    <input class="mobile-search-input" id="mobileSearchInput" type="text" placeholder="Search blogs...">
+  </div>
+</div>
+
+<!-- MOBILE OVERLAY -->
+<div class="mobile-overlay" id="overlay"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="posts.html">Blogs</a>
+  <a href="#footer">Contact</a>
+  <a href="subscribe.html">Subscribe</a>
+</div>
+
+<!-- MAIN -->
+<div class="page-content">
+  <section class="container" id="blogContainer">
+    <!-- Skeleton loaders shown while fetching -->
+    <div class="skeleton-card" id="sk1"><div class="skeleton-box"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-line" style="width:40%;margin:8px auto 0;height:10px;"></div></div></div>
+    <div class="skeleton-card" id="sk2"><div class="skeleton-box"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-line" style="width:40%;margin:8px auto 0;height:10px;"></div></div></div>
+    <div class="skeleton-card" id="sk3"><div class="skeleton-box"><div class="sk-img"></div><div class="sk-line"></div><div class="sk-line short"></div><div class="sk-line" style="width:40%;margin:8px auto 0;height:10px;"></div></div></div>
+    <div class="no-results" id="noResults">No blogs found for that search.</div>
+  </section>
+</div>
+
+<!-- FOOTER -->
+<footer id="footer" class="footer">
+  <div class="footer-container">
+    <div class="footer-logo"><img src="public/nav_logo.png" alt="Logo"></div>
+    <div class="footer-social">
+      <a href="https://www.instagram.com/yatharthakaushik?igsh=MWlwMDR0MmRtZGZ3bQ==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/yathartha-kaushik-833a4a1a5?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+    </div>
+    <div class="footer-mail">
+      <a href="mailto:advyatharthakaushik@gmail.com"><i class="fas fa-envelope"></i> advyatharthakaushik@gmail.com</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const API = "http://localhost:5000/api"; // 🔴 Change to your server URL in production
+let allBlogs = [];
+
+// ── FETCH BLOGS FROM BACKEND ──────────────────────────────────────────────────
+async function fetchBlogs() {
+  try {
+    const res = await fetch(`${API}/blogs`);
+    if (!res.ok) throw new Error("Server error");
+    allBlogs = await res.json();
+    removeSkeletons();
+    if (!allBlogs.length) {
+      document.getElementById("blogContainer").insertAdjacentHTML("afterbegin", `
+        <div class="state-msg">
+          <i class="fas fa-pen-nib"></i>
+          No blog posts yet. Check back soon!
+        </div>
+      `);
+      return;
+    }
+    renderCards(allBlogs);
+  } catch (e) {
+    removeSkeletons();
+    document.getElementById("blogContainer").insertAdjacentHTML("afterbegin", `
+      <div class="state-msg">
+        <i class="fas fa-exclamation-triangle"></i>
+        Could not load blogs. Please try again later.
+      </div>
+    `);
+  }
+}
+
+function removeSkeletons() {
+  ["sk1","sk2","sk3"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.remove();
+  });
+}
+
+function renderCards(blogs) {
+  const container = document.getElementById("blogContainer");
+  // Remove existing blog cards (not noResults)
+  container.querySelectorAll(".blog-card").forEach(c => c.remove());
+
+  blogs.forEach(b => {
+    const imgSrc    = b.cover_image.startsWith("http") ? b.cover_image : `http://localhost:5000${b.cover_image}`;
+    const searchStr = `${b.title} ${b.subtitle}`.toLowerCase();
+    const card = document.createElement("div");
+    card.className   = "card-wrapper blog-card";
+    card.dataset.search = searchStr;
+    card.innerHTML = `
+      <div class="glass-card">
+        <img src="${imgSrc}" alt="${b.title}" loading="lazy">
+        <div class="glass-card-content">
+          <h2>${b.title}</h2>
+          <p>${b.subtitle}</p>
+          <a href="blog-${b.slug}.html" class="read-more">Read More →</a>
+        </div>
+      </div>
+    `;
+    // Insert before noResults div
+    container.insertBefore(card, document.getElementById("noResults"));
+  });
+}
+
+// ── SEARCH ────────────────────────────────────────────────────────────────────
+function blogSearch(query) {
+  const q = query.toLowerCase().trim();
+  const cards = document.querySelectorAll(".blog-card");
+  let visible = 0;
+  cards.forEach(card => {
+    const match = q === "" || card.dataset.search.includes(q);
+    card.style.display    = match ? "" : "none";
+    card.style.visibility = match ? "visible" : "hidden";
+    card.style.opacity    = match ? "1" : "0";
+    if (match) visible++;
+  });
+  const nr   = document.getElementById("noResults");
+  const hint = document.getElementById("searchHint");
+  nr.style.display = (visible === 0 && q !== "") ? "block" : "none";
+  if (hint) {
+    hint.textContent = q === ""
+      ? "Type to filter blog posts"
+      : `${visible} result${visible !== 1 ? "s" : ""} for "${query}"`;
+  }
+}
+
+// ── HAMBURGER ─────────────────────────────────────────────────────────────────
+const hamburger  = document.getElementById("hamburger");
+const mobileMenu = document.getElementById("mobileMenu");
+const overlay    = document.getElementById("overlay");
+function closeMenu() { mobileMenu.classList.remove("open"); overlay.classList.remove("show"); }
+hamburger.addEventListener("click", () => { mobileMenu.classList.toggle("open"); overlay.classList.toggle("show"); });
+overlay.addEventListener("click", closeMenu);
+document.querySelectorAll(".mobile-menu a").forEach(l => l.addEventListener("click", closeMenu));
+
+// ── DESKTOP SEARCH ────────────────────────────────────────────────────────────
+const searchOverlay = document.getElementById("searchOverlay");
+const desktopInput  = document.getElementById("desktopSearchInput");
+const mobileInput   = document.getElementById("mobileSearchInput");
+
+function openSearch() { searchOverlay.classList.add("active"); setTimeout(() => desktopInput.focus(), 50); }
+function closeSearch() { searchOverlay.classList.remove("active"); }
+function resetSearch() { searchOverlay.classList.remove("active"); desktopInput.value = ""; mobileInput.value = ""; blogSearch(""); }
+
+document.getElementById("searchTrigger").addEventListener("click", openSearch);
+document.getElementById("searchClose").addEventListener("click", resetSearch);
+searchOverlay.addEventListener("click", e => { if (e.target === searchOverlay) closeSearch(); });
+desktopInput.addEventListener("input", e => blogSearch(e.target.value));
+desktopInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); closeSearch(); } });
+mobileInput.addEventListener("input", e => { blogSearch(e.target.value); desktopInput.value = e.target.value; });
+mobileInput.addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); mobileInput.blur(); } });
+document.addEventListener("keydown", e => {
+  if ((e.metaKey || e.ctrlKey) && e.key === "k") { e.preventDefault(); openSearch(); }
+  if (e.key === "Escape") resetSearch();
+});
+
+// ── INIT ──────────────────────────────────────────────────────────────────────
+fetchBlogs();
+</script>
+</body>
+</html>
