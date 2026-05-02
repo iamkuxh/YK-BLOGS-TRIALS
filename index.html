@@ -5,12 +5,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>The Yathartha Kaushik Blogs</title>
-
+<link rel="icon" href="public/YK.png">
+<link rel="apple-touch-icon" href="public/YK.png">
+<meta property="og:title" content="The Yathartha Kaushik Blogs">
+<meta property="og:description" content="Where clarity meets law. Explore insights that simplify complexity.">
+<meta property="og:image" content="https://ykblogsog.netlify.app/public/Kaushik%20Blogs.png">
+<meta property="og:url" content="https://theyatharthakaushikblogs.com">
+<meta property="og:type" content="website">
+<title>Legal Insights by Yathartha Kaushik | Simplifying Law</title>
+<meta name="description" content="Explore simplified legal insights, real-world analysis, and clarity-driven blogs by Yathartha Kaushik.">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="law blog India, legal insights, Yathartha Kaushik blogs, Arbitration, Disputes, Legal, Indian Law, Judiciary">
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
-      theme: { extend: { fontFamily: { poppins: ['Poppins', 'sans-serif'] } } }
+      theme: { 
+        extend: { 
+          fontFamily: { poppins: ['Poppins', 'sans-serif'] } 
+        } 
+      }
     }
   </script>
 
@@ -51,8 +65,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      position: relative;
     }
 
+    /* Logo - Left */
+    .nav-logo img {
+      height: 52px;        /* Original size restored */
+      width: auto;
+    }
+
+    /* Centered Navigation */
     .desktop-nav {
       position: absolute;
       left: 50%;
@@ -71,7 +93,9 @@
       transition: color 0.3s ease;
       white-space: nowrap;
     }
+
     .nav-link:hover { color: #6B1F2B; }
+
     .nav-link::after {
       content: "";
       position: absolute;
@@ -82,8 +106,13 @@
       transform-origin: right;
       transition: transform 0.3s ease;
     }
-    .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
 
+    .nav-link:hover::after { 
+      transform: scaleX(1); 
+      transform-origin: left; 
+    }
+
+    /* Explore Button */
     .explore-btn {
       padding: 7px 18px;
       background: #000;
@@ -96,6 +125,7 @@
       cursor: pointer;
       transition: all .2s;
     }
+
     .explore-btn:hover {
       background: rgba(185,150,113,0.08);
       border-color: #B99671;
@@ -161,7 +191,7 @@
       padding-left: 20px;
     }
 
-    /* ==================== HERO (Original) ==================== */
+    /* ==================== HERO ==================== */
     .hero {
       position: relative;
       width: 100%;
@@ -169,13 +199,14 @@
       margin-top: 68px;
       overflow: hidden;
     }
+
     .hero-bg {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
       opacity: 0.8;
     }
+
     .hero-logo {
       position: absolute;
       top: 0;
@@ -186,18 +217,20 @@
       padding-left: 6%;
       pointer-events: none;
     }
+
     .hero-logo img {
       width: 1000px;
       max-width: 60%;
       opacity: 0.95;
     }
 
-    /* ==================== QUOTE (Original) ==================== */
+    /* Quote */
     .quote-section {
       background-color: #000;
       padding: 90px 20px;
       text-align: center;
     }
+
     .quote-text {
       font-family: "CriminalJustice", 'Poppins', sans-serif;
       font-weight: 900;
@@ -208,57 +241,96 @@
       line-height: 1.05;
       letter-spacing: -0.02em;
     }
+/* BLOG CARDS FIX */
+.container {
+  display: flex;
+  justify-content: center;   /* already present, keep it */
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 40px 20px;
+  align-items: flex-start;   /* ADD this line */
+}
 
-    /* ==================== ORIGINAL FOOTER STYLING ==================== */
-    .footer {
-      width: 100%;
-      border-top: 1px solid rgba(185,150,113,0.2);
-      padding: 35px 6%;
-      margin-top: 120px;
-    }
-    .footer-container {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-    }
-    .footer-logo img { width: 100px; opacity: 0.95; }
-    .footer-social { 
-      display: flex; 
-      justify-content: center; 
-      gap: 32px; 
-    }
-    .footer-social a {
-      color: #B99671;
-      font-size: 20px;
-      text-decoration: none;
-      transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1), color 0.3s;
-    }
-    .footer-social a:hover { transform: translateY(-5px); }
-    .footer-social .fa-instagram:hover { color: #E4405F; }
-    .footer-social .fa-twitter:hover   { color: #1c96e8; }
-    .footer-social .fa-linkedin-in:hover { color: #0c45ac; }
+.card-wrapper {
+  width: 280px;
+}
 
-    .footer-mail { 
-      display: flex; 
-      justify-content: flex-end; 
-    }
-    .footer-mail a {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #b4b4b4;
-      font-size: 14px;
-      transition: color 0.3s;
-    }
-    .footer-mail a i { color: #B99671; font-size: 18px; }
-    .footer-mail a:hover { color: #B99671; }
+.glass-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(18px);
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.12);
 
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+  height: 300px;
+}
+
+.glass-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.glass-card-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  padding: 14px;
+  height: 100%;
+}
+
+.glass-card h2 {
+  font-size: 14px;
+  color: #fff;
+}
+
+.glass-card p {
+  font-size: 12px;
+  color: #ccc;
+}
+
+.read-more {
+  color: #B99671;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.read-more {
+  color: #B99671;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-block;                    /* ADD */
+  padding: 5px 0;                           /* ADD */
+  border-bottom: 1px solid transparent;    /* ADD */
+  transition: color 0.25s ease,
+              border-color 0.25s ease,
+              letter-spacing 0.25s ease;   /* ADD */
+}
+
+.read-more:hover {
+  color: #fff;
+  border-bottom-color: #B99671;
+  letter-spacing: 0.04em;
+}
+ /* FOOTER */
+    .footer{width:100%;border-top:1px solid rgba(185,150,113,0.2);padding:35px 6%;margin-top:auto;}
+    .footer-container{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;}
+    .footer-logo img{width:100px;opacity:.95;}
+    .footer-social{display:flex;justify-content:center;gap:32px;}
+    .footer-social a{color:#B99671;font-size:20px;text-decoration:none;transition:transform .35s cubic-bezier(.34,1.56,.64,1),color .3s;}
+    .footer-social a:hover{transform:translateY(-5px);}
+    .footer-mail{display:flex;justify-content:flex-end;}
+    .footer-mail a{display:flex;align-items:center;gap:10px;text-decoration:none;color:#b4b4b4;font-size:14px;transition:color .3s;}
+    .footer-mail a i{color:#B99671;font-size:18px;}
+    .footer-mail a:hover{color:#B99671;}
     /* Responsive */
     @media (max-width: 900px) {
       .desktop-nav { display: none !important; }
-      .hero-logo { padding-left: 8%; }
-      .hero-logo img { width: 380px; max-width: 90%; }
     }
 
     @media (max-width: 768px) {
@@ -279,13 +351,16 @@
 
 <body>
 
-<!-- NAVBAR -->
+<!-- NAVBAR - Matching your desired style -->
 <header class="navbar">
   <div class="nav-container">
+    
+    <!-- Logo Left -->
     <a href="index.html">
-      <img src="public/nav_logo.png" class="w-20" alt="Logo">
+      <img src="public/nav_logo.png" class="w-20" alt="Yathartha Kaushik Logo">
     </a>
 
+    <!-- Centered Navigation -->
     <nav class="desktop-nav">
       <a href="index.html" class="nav-link">Home</a>
       <a href="about.html" class="nav-link">About</a>
@@ -294,6 +369,7 @@
       <a href="subscribe.html" class="nav-link">Subscribe</a>
     </nav>
 
+    <!-- Explore Button Right -->
     <button class="explore-btn" id="menuBtn">Explore</button>
   </div>
 </header>
@@ -326,16 +402,24 @@
   </p>
 </section>
 
-<!-- ORIGINAL FOOTER -->
+<!-- LATEST BLOGS -->
+<section style="padding: 60px 20px;">
+  <h2 style="text-align:center; font-family:'CriminalJustice'; font-size:2.5rem; color:#B99671; margin-bottom:40px;">
+    Latest Insights
+  </h2>
+<div id="latest-blogs" class="container"></div>
+</section>
+
+<!-- FOOTER -->
 <footer id="footer" class="footer">
   <div class="footer-container">
     <div class="footer-logo">
       <img src="public/nav_logo.png" alt="Logo">
     </div>
     <div class="footer-social">
-      <a href="https://www.instagram.com/yatharthakaushik?igsh=MWlwMDR0MmRtZGZ3bQ==" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
-      <a href="https://twitter.com" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
-      <a href="https://www.linkedin.com/in/yathartha-kaushik-833a4a1a5" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+      <a href="https://www.instagram.com/yatharthakaushik?igsh=MWlwMDR0MmRtZGZ3bQ==" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://twitter.com" target="_blank"><i class="fab fa-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/yathartha-kaushik-833a4a1a5" target="_blank"><i class="fab fa-linkedin-in"></i></a>
     </div>
     <div class="footer-mail">
       <a href="mailto:advyatharthakaushik@gmail.com">
@@ -347,6 +431,7 @@
 </footer>
 
 <script>
+  /* Mobile Menu Functionality */
   const menuBtn = document.getElementById("menuBtn");
   const fullscreenMenu = document.getElementById("fullscreenMenu");
   const menuClose = document.getElementById("menuClose");
@@ -354,7 +439,11 @@
 
   menuBtn.addEventListener("click", () => {
     fullscreenMenu.classList.add("open");
-    menuItems.forEach(item => { item.style.opacity = "0"; item.style.transform = "translateX(80px)"; });
+    menuItems.forEach(item => { 
+      item.style.opacity = "0"; 
+      item.style.transform = "translateX(80px)"; 
+    });
+    
     menuItems.forEach((item, index) => {
       setTimeout(() => {
         item.style.opacity = "1";
@@ -370,5 +459,40 @@
   });
 </script>
 
+<script>
+async function loadLatestBlogs() {
+  try {
+    const res = await fetch("http://localhost:5001/api/blogs");
+    const blogs = await res.json();
+
+    const container = document.getElementById("latest-blogs");
+    container.innerHTML = "";
+
+   blogs.slice(0, 3).forEach(blog => {
+  container.innerHTML += `
+    <div class="card-wrapper">
+      <div class="glass-card">
+        <img src="http://localhost:5001${blog.cover_image}" />
+
+        <div class="glass-card-content">
+          <h2>${blog.title}</h2>
+          <p>${blog.subtitle || "Read more insights..."}</p>
+
+          <a href="blog.html?slug=${blog.slug}" class="read-more">
+            Read More →
+          </a>
+        </div>
+      </div>
+    </div>
+  `;
+});
+
+  } catch (err) {
+    console.error("Error loading blogs:", err);
+  }
+}
+
+loadLatestBlogs();
+</script>
 </body>
 </html>
